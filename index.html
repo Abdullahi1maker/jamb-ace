@@ -2,104 +2,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JAMB ACE | Prepare Smarter</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#18352b}
-    header{background:#073f30;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
-    header h2{margin:0;letter-spacing:1px}
-    main{max-width:900px;margin:45px auto;padding:20px}
-    .hero{text-align:center;padding:35px 10px}
-    .hero h1{font-size:42px;margin-bottom:10px}
-    .hero p{color:#61736b}
-    .panel{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 25px #0000000d;max-width:430px;margin:20px auto}
-    input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd8d1;border-radius:8px;font-size:16px}
-    button{padding:13px 18px;border:0;border-radius:8px;background:#087653;color:white;font-weight:bold;cursor:pointer;margin:5px 3px}
-    button.secondary{background:#e7f1ec;color:#07543d}
-    .hidden{display:none}
-    #message{padding:10px;color:#07543d;overflow-wrap:anywhere}
-    .links{text-align:center;margin-top:15px}
-    .links button{background:none;color:#087653}
-    .feature{background:white;padding:20px;border-radius:12px;margin:12px 0}
-    footer{text-align:center;color:#78877f;padding:30px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMB ACE | Prepare Smarter</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#18352b}
+header{background:#073f30;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h2{margin:0;letter-spacing:1px}
+main{max-width:900px;margin:35px auto;padding:15px}
+.hero{text-align:center;padding:35px 10px}
+.hero h1{font-size:38px;margin-bottom:10px}
+.hero p{color:#61736b}
+.panel{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 25px #0000000d;max-width:600px;margin:20px auto}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd8d1;border-radius:8px;font-size:16px}
+button{padding:13px 18px;border:0;border-radius:8px;background:#087653;color:white;font-weight:bold;cursor:pointer;margin:5px 3px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#e7f1ec;color:#07543d}
+.hidden{display:none!important}
+#message,.status{padding:10px;color:#07543d;overflow-wrap:anywhere}
+.links{text-align:center;margin-top:15px}
+.links button{background:none;color:#087653}
+.feature{background:white;padding:20px;border-radius:12px;margin:12px 0}
+footer{text-align:center;color:#78877f;padding:30px}
+.subject-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #dce7e1;border-radius:9px;margin:9px 0;cursor:pointer}
+.subject-card input{width:20px;height:20px;margin:0;accent-color:#087653}
+.subject-card span{font-weight:bold}
+.compulsory{background:#eaf5ef;border:1px solid #b9d9c8;padding:15px;border-radius:9px;margin:15px 0}
+.counter{font-weight:bold;margin:18px 0;color:#07543d}
+.small{font-size:13px;color:#718078}
+</style>
 </head>
 <body>
+
 <header>
-  <h2>JAMB ACE</h2>
-  <span>Prepare Smarter. Score Higher.</span>
+<h2>JAMB ACE</h2>
+<span>Prepare Smarter. Score Higher.</span>
 </header>
 
 <main>
-  <section id="home">
-    <div class="hero">
-      <h1>Your JAMB Success Starts Here.</h1>
-      <p>Practise smarter. Build confidence. Prepare for your future.</p>
-    </div>
-    <div class="feature">
-      <h3>CBT Practice</h3>
-      <p>Prepare with computer-based examination practice.</p>
-    </div>
-    <div class="feature">
-      <h3>Premium Access</h3>
-      <p>Unlock the full JAMB ACE learning experience for ₦1,500 per examination year.</p>
-    </div>
-    <div class="panel">
-      <h2>Join JAMB ACE</h2>
-      <button onclick="showAuth('signup')">Create Student Account</button>
-      <button class="secondary" onclick="showAuth('login')">Student Login</button>
-    </div>
-  </section>
 
-  <section id="auth" class="hidden">
-    <div class="panel">
-      <h2 id="authTitle">Student Login</h2>
-      <div id="nameField" class="hidden">
-        <label>Full name</label>
-        <input id="fullName" placeholder="Your full name">
-      </div>
-      <label>Email address</label>
-      <input id="email" type="email" placeholder="Enter your email">
-      <label>Password</label>
-      <input id="password" type="password" placeholder="Enter your password">
-      <button id="authButton" onclick="submitAuth()">Log In</button>
-      <div class="links">
-        <button onclick="showAuth('login')">Login</button>
-        <button onclick="showAuth('signup')">Create account</button>
-        <button onclick="showHome()">Home</button>
-      </div>
-      <p id="message"></p>
-    </div>
-  </section>
+<section id="home">
+<div class="hero">
+<h1>Your JAMB Success Starts Here.</h1>
+<p>Practise smarter. Build confidence. Prepare for your future.</p>
+</div>
+<div class="feature">
+<h3>CBT Practice</h3>
+<p>Prepare with computer-based examination practice.</p>
+</div>
+<div class="feature">
+<h3>Premium Access</h3>
+<p>Unlock the full JAMB ACE learning experience for ₦1,500 per examination year.</p>
+</div>
+<div class="panel">
+<h2>Join JAMB ACE</h2>
+<button onclick="showAuth('signup')">Create Student Account</button>
+<button class="secondary" onclick="showAuth('login')">Student Login</button>
+</div>
+</section>
 
-  <section id="student" class="hidden">
-    <div class="panel">
-      <h2>Student Dashboard</h2>
-      <p id="welcome"></p>
-      <div class="feature">
-        <h3>My CBT Practice</h3>
-        <p>Your examination practice area will appear here.</p>
-      </div>
-      <div class="feature">
-        <h3>Premium Membership</h3>
-        <p>₦1,500 — one-time payment for one JAMB examination year.</p>
-        <p id="premiumStatus">Free account</p>
-      </div>
-      <button onclick="logout()">Log Out</button>
-    </div>
-  </section>
+<section id="auth" class="hidden">
+<div class="panel">
+<h2 id="authTitle">Student Login</h2>
+<div id="nameField" class="hidden">
+<label>Full name</label>
+<input id="fullName" placeholder="Your full name">
+</div>
+<label>Email address</label>
+<input id="email" type="email" placeholder="Enter your email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter your password">
+<button id="authButton" onclick="submitAuth()">Log In</button>
+<div class="links">
+<button onclick="showAuth('login')">Login</button>
+<button onclick="showAuth('signup')">Create account</button>
+<button onclick="showHome()">Home</button>
+</div>
+<p id="message"></p>
+</div>
+</section>
 
-  <section id="admin" class="hidden">
-    <div class="panel">
-      <h2>Admin Dashboard</h2>
-      <p>Welcome, platform administrator.</p>
-      <p>Question management, student management and payments will be added here.</p>
-      <button onclick="logout()">Log Out</button>
-    </div>
-  </section>
+<section id="student" class="hidden">
+<div class="panel">
+<h2>Student Dashboard</h2>
+<p id="welcome"></p>
+
+<div class="feature">
+<h3>My CBT Practice</h3>
+<p>Choose your JAMB subjects and prepare for your examination.</p>
+<button onclick="openExamSetup()">Start CBT Practice</button>
+</div>
+
+<div class="feature">
+<h3>Premium Membership</h3>
+<p>₦1,500 — one-time payment for one JAMB examination year.</p>
+<p id="premiumStatus">Free account</p>
+</div>
+
+<button onclick="logout()">Log Out</button>
+</div>
+</section>
+
+<section id="examSetup" class="hidden">
+<div class="panel">
+<h2>Examination Setup</h2>
+<p>Select your JAMB examination subjects.</p>
+
+<div class="compulsory">
+<strong>Compulsory Subject</strong>
+<p>✓ Use of English</p>
+<small>This subject is automatically included in your examination.</small>
+</div>
+
+<h3>Choose any THREE additional subjects</h3>
+<p class="small">Select exactly three subjects from the list below.</p>
+
+<div id="subjectList">Loading subjects...</div>
+
+<p class="counter" id="selectionCount">0 of 3 subjects selected</p>
+<p id="subjectMessage" class="status"></p>
+
+<button id="continueButton" onclick="continueToCBT()" disabled>
+Continue to CBT
+</button>
+<button class="secondary" onclick="backToDashboard()">Back to Dashboard</button>
+</div>
+</section>
+
+<section id="ready" class="hidden">
+<div class="panel">
+<h2>Your Subject Combination</h2>
+<div id="chosenSubjects"></div>
+<p id="readyMessage" class="status"></p>
+<button class="secondary" onclick="backToDashboard()">Back to Dashboard</button>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="panel">
+<h2>Admin Dashboard</h2>
+<p>Welcome, platform administrator.</p>
+<p>Question management, student management and payments will be added here.</p>
+<button onclick="logout()">Log Out</button>
+</div>
+</section>
+
 </main>
 
 <footer>© 2026 JAMB ACE. All rights reserved.</footer>
@@ -108,103 +157,246 @@
 const SUPABASE_URL = "https://ouehcrzwoihuqtlqiswg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_jVrOMGLHMAQnHVxYK5PAEg_WuorZs4t";
 
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let authMode = "login";
+let availableSubjects = [];
+let selectedSubjects = [];
 
 function hideAll(){
-  ["home","auth","student","admin"].forEach(id =>
-    document.getElementById(id).classList.add("hidden")
-  );
+["home","auth","student","admin","examSetup","ready"].forEach(id=>{
+document.getElementById(id).classList.add("hidden");
+});
 }
 
 function showHome(){
-  hideAll();
-  document.getElementById("home").classList.remove("hidden");
+hideAll();
+document.getElementById("home").classList.remove("hidden");
 }
 
 function showAuth(mode){
-  authMode = mode;
-  hideAll();
-  document.getElementById("auth").classList.remove("hidden");
-  document.getElementById("authTitle").textContent =
-    mode === "signup" ? "Create Student Account" : "Student Login";
-  document.getElementById("authButton").textContent =
-    mode === "signup" ? "Register" : "Log In";
-  document.getElementById("nameField").classList.toggle("hidden",mode !== "signup");
-  document.getElementById("message").textContent = "";
+authMode=mode;
+hideAll();
+document.getElementById("auth").classList.remove("hidden");
+document.getElementById("authTitle").textContent=
+mode==="signup"?"Create Student Account":"Student Login";
+document.getElementById("authButton").textContent=
+mode==="signup"?"Register":"Log In";
+document.getElementById("nameField").classList.toggle("hidden",mode!=="signup");
+document.getElementById("message").textContent="";
 }
 
 async function submitAuth(){
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const fullName = document.getElementById("fullName").value.trim();
-  const message = document.getElementById("message");
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const fullName=document.getElementById("fullName").value.trim();
+const message=document.getElementById("message");
 
-  if(!email || !password || (authMode === "signup" && !fullName)){
-    message.textContent = "Please complete all required fields.";
-    return;
-  }
+if(!email||!password||(authMode==="signup"&&!fullName)){
+message.textContent="Please complete all required fields.";
+return;
+}
 
-  message.textContent = "Please wait...";
+message.textContent="Please wait...";
+document.getElementById("authButton").disabled=true;
 
-  let result;
-  if(authMode === "signup"){
-    result = await client.auth.signUp({
-      email,
-      password,
-      options:{data:{full_name:fullName}}
-    });
-  }else{
-    result = await client.auth.signInWithPassword({email,password});
-  }
+try{
+let result;
 
-  if(result.error){
-    message.textContent = result.error.message;
-    return;
-  }
+if(authMode==="signup"){
+result=await client.auth.signUp({
+email,password,
+options:{data:{full_name:fullName}}
+});
+}else{
+result=await client.auth.signInWithPassword({email,password});
+}
 
-  if(authMode === "signup" && !result.data.session){
-    message.textContent = "Registration successful. Check your email to verify your account.";
-    return;
-  }
+if(result.error) throw result.error;
 
-  await loadDashboard();
+if(authMode==="signup"&&!result.data.session){
+message.textContent="Registration successful. Check your email to verify your account.";
+return;
+}
+
+await loadDashboard();
+
+}catch(error){
+message.textContent=error.message;
+}finally{
+document.getElementById("authButton").disabled=false;
+}
 }
 
 async function loadDashboard(){
-  const {data:{user}} = await client.auth.getUser();
-  if(!user){showHome();return;}
+const {data:{user},error:userError}=await client.auth.getUser();
 
-  const {data:profile,error} = await client
-    .from("profiles").select("full_name,role").eq("id",user.id).single();
+if(userError||!user){
+showHome();
+return;
+}
 
-  if(error){
-    document.getElementById("message").textContent = error.message;
-    return;
-  }
+const {data:profile,error}=await client
+.from("profiles")
+.select("full_name,role")
+.eq("id",user.id)
+.single();
 
-  hideAll();
-  if(profile.role === "admin"){
-    document.getElementById("admin").classList.remove("hidden");
-  }else{
-    document.getElementById("student").classList.remove("hidden");
-    document.getElementById("welcome").textContent =
-      "Welcome, " + (profile.full_name || user.email);
-  }
+if(error){
+hideAll();
+document.getElementById("auth").classList.remove("hidden");
+document.getElementById("message").textContent=error.message;
+return;
+}
+
+hideAll();
+
+if(profile.role==="admin"){
+document.getElementById("admin").classList.remove("hidden");
+}else{
+document.getElementById("student").classList.remove("hidden");
+document.getElementById("welcome").textContent=
+"Welcome, "+(profile.full_name||user.email);
+}
+}
+
+async function openExamSetup(){
+hideAll();
+document.getElementById("examSetup").classList.remove("hidden");
+document.getElementById("subjectList").textContent="Loading subjects...";
+document.getElementById("subjectMessage").textContent="";
+
+const {data,error}=await client
+.from("subjects")
+.select("id,name")
+.order("name");
+
+if(error){
+document.getElementById("subjectList").textContent=
+"Unable to load subjects: "+error.message;
+return;
+}
+
+if(!data||data.length===0){
+document.getElementById("subjectList").textContent=
+"No subjects have been added yet.";
+return;
+}
+
+const english=data.find(s=>
+s.name.trim().toLowerCase()==="use of english"
+);
+
+if(!english){
+document.getElementById("subjectList").textContent=
+"Use of English is missing from the subject database.";
+return;
+}
+
+availableSubjects=data.filter(s=>
+s.name.trim().toLowerCase()!=="use of english"
+);
+
+selectedSubjects=[];
+renderSubjects();
+}
+
+function renderSubjects(){
+const list=document.getElementById("subjectList");
+list.innerHTML="";
+
+availableSubjects.forEach(subject=>{
+const label=document.createElement("label");
+label.className="subject-card";
+
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.value=subject.id;
+checkbox.checked=selectedSubjects.includes(subject.id);
+
+checkbox.addEventListener("change",()=>{
+if(checkbox.checked){
+if(selectedSubjects.length>=3){
+checkbox.checked=false;
+document.getElementById("subjectMessage").textContent=
+"You can select only THREE additional subjects.";
+return;
+}
+selectedSubjects.push(subject.id);
+}else{
+selectedSubjects=selectedSubjects.filter(id=>id!==subject.id);
+}
+updateSelection();
+});
+
+const name=document.createElement("span");
+name.textContent=subject.name;
+
+label.appendChild(checkbox);
+label.appendChild(name);
+list.appendChild(label);
+});
+
+updateSelection();
+}
+
+function updateSelection(){
+document.getElementById("selectionCount").textContent=
+selectedSubjects.length+" of 3 subjects selected";
+
+document.getElementById("continueButton").disabled=
+selectedSubjects.length!==3;
+
+document.getElementById("subjectMessage").textContent=
+selectedSubjects.length===3
+?"Your subject combination is complete."
+:"Please select "+(3-selectedSubjects.length)+" more subject(s).";
+}
+
+function continueToCBT(){
+if(selectedSubjects.length!==3){
+document.getElementById("subjectMessage").textContent=
+"Please select exactly three additional subjects.";
+return;
+}
+
+const chosen=availableSubjects.filter(s=>
+selectedSubjects.includes(s.id)
+);
+
+hideAll();
+document.getElementById("ready").classList.remove("hidden");
+
+const display=document.getElementById("chosenSubjects");
+display.innerHTML="";
+
+["Use of English",...chosen.map(s=>s.name)].forEach(name=>{
+const p=document.createElement("p");
+p.textContent="✓ "+name;
+display.appendChild(p);
+});
+
+document.getElementById("readyMessage").textContent=
+"Your four-subject combination is ready. The next development step is connecting the question bank and examination timer.";
+}
+
+function backToDashboard(){
+hideAll();
+document.getElementById("student").classList.remove("hidden");
 }
 
 async function logout(){
-  await client.auth.signOut();
-  showHome();
+await client.auth.signOut();
+showHome();
 }
 
-client.auth.onAuthStateChange((event,session)=>{
-  if(event === "SIGNED_OUT") showHome();
+client.auth.onAuthStateChange((event)=>{
+if(event==="SIGNED_OUT")showHome();
 });
 
 (async()=>{
-  const {data:{session}} = await client.auth.getSession();
-  if(session) await loadDashboard();
+const {data:{session}}=await client.auth.getSession();
+if(session)await loadDashboard();
 })();
 </script>
 </body>
