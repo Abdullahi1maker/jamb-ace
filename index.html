@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAMB ACE | Prepare Smarter</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#18352b}
+    header{background:#073f30;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+    header h2{margin:0;letter-spacing:1px}
+    main{max-width:900px;margin:45px auto;padding:20px}
+    .hero{text-align:center;padding:35px 10px}
+    .hero h1{font-size:42px;margin-bottom:10px}
+    .hero p{color:#61736b}
+    .panel{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 25px #0000000d;max-width:430px;margin:20px auto}
+    input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd8d1;border-radius:8px;font-size:16px}
+    button{padding:13px 18px;border:0;border-radius:8px;background:#087653;color:white;font-weight:bold;cursor:pointer;margin:5px 3px}
+    button.secondary{background:#e7f1ec;color:#07543d}
+    .hidden{display:none}
+    #message{padding:10px;color:#07543d;overflow-wrap:anywhere}
+    .links{text-align:center;margin-top:15px}
+    .links button{background:none;color:#087653}
+    .feature{background:white;padding:20px;border-radius:12px;margin:12px 0}
+    footer{text-align:center;color:#78877f;padding:30px}
+  </style>
+</head>
+<body>
+<header>
+  <h2>JAMB ACE</h2>
+  <span>Prepare Smarter. Score Higher.</span>
+</header>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <h1>Your JAMB Success Starts Here.</h1>
+      <p>Practise smarter. Build confidence. Prepare for your future.</p>
+    </div>
+    <div class="feature">
+      <h3>CBT Practice</h3>
+      <p>Prepare with computer-based examination practice.</p>
+    </div>
+    <div class="feature">
+      <h3>Premium Access</h3>
+      <p>Unlock the full JAMB ACE learning experience for ₦1,500 per examination year.</p>
+    </div>
+    <div class="panel">
+      <h2>Join JAMB ACE</h2>
+      <button onclick="showAuth('signup')">Create Student Account</button>
+      <button class="secondary" onclick="showAuth('login')">Student Login</button>
+    </div>
+  </section>
+
+  <section id="auth" class="hidden">
+    <div class="panel">
+      <h2 id="authTitle">Student Login</h2>
+      <div id="nameField" class="hidden">
+        <label>Full name</label>
+        <input id="fullName" placeholder="Your full name">
+      </div>
+      <label>Email address</label>
+      <input id="email" type="email" placeholder="Enter your email">
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Enter your password">
+      <button id="authButton" onclick="submitAuth()">Log In</button>
+      <div class="links">
+        <button onclick="showAuth('login')">Login</button>
+        <button onclick="showAuth('signup')">Create account</button>
+        <button onclick="showHome()">Home</button>
+      </div>
+      <p id="message"></p>
+    </div>
+  </section>
+
+  <section id="student" class="hidden">
+    <div class="panel">
+      <h2>Student Dashboard</h2>
+      <p id="welcome"></p>
+      <div class="feature">
+        <h3>My CBT Practice</h3>
+        <p>Your examination practice area will appear here.</p>
+      </div>
+      <div class="feature">
+        <h3>Premium Membership</h3>
+        <p>₦1,500 — one-time payment for one JAMB examination year.</p>
+        <p id="premiumStatus">Free account</p>
+      </div>
+      <button onclick="logout()">Log Out</button>
+    </div>
+  </section>
+
+  <section id="admin" class="hidden">
+    <div class="panel">
+      <h2>Admin Dashboard</h2>
+      <p>Welcome, platform administrator.</p>
+      <p>Question management, student management and payments will be added here.</p>
+      <button onclick="logout()">Log Out</button>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 JAMB ACE. All rights reserved.</footer>
+
+<script>
+const SUPABASE_URL = "https://ouehcrzwoihuqtlqiswg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_jVrOMGLHMAQnHVxYK5PAEg_WuorZs4t";
+
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let authMode = "login";
+
+function hideAll(){
+  ["home","auth","student","admin"].forEach(id =>
+    document.getElementById(id).classList.add("hidden")
+  );
+}
+
+function showHome(){
+  hideAll();
+  document.getElementById("home").classList.remove("hidden");
+}
+
+function showAuth(mode){
+  authMode = mode;
+  hideAll();
+  document.getElementById("auth").classList.remove("hidden");
+  document.getElementById("authTitle").textContent =
+    mode === "signup" ? "Create Student Account" : "Student Login";
+  document.getElementById("authButton").textContent =
+    mode === "signup" ? "Register" : "Log In";
+  document.getElementById("nameField").classList.toggle("hidden",mode !== "signup");
+  document.getElementById("message").textContent = "";
+}
+
+async function submitAuth(){
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const fullName = document.getElementById("fullName").value.trim();
+  const message = document.getElementById("message");
+
+  if(!email || !password || (authMode === "signup" && !fullName)){
+    message.textContent = "Please complete all required fields.";
+    return;
+  }
+
+  message.textContent = "Please wait...";
+
+  let result;
+  if(authMode === "signup"){
+    result = await client.auth.signUp({
+      email,
+      password,
+      options:{data:{full_name:fullName}}
+    });
+  }else{
+    result = await client.auth.signInWithPassword({email,password});
+  }
+
+  if(result.error){
+    message.textContent = result.error.message;
+    return;
+  }
+
+  if(authMode === "signup" && !result.data.session){
+    message.textContent = "Registration successful. Check your email to verify your account.";
+    return;
+  }
+
+  await loadDashboard();
+}
+
+async function loadDashboard(){
+  const {data:{user}} = await client.auth.getUser();
+  if(!user){showHome();return;}
+
+  const {data:profile,error} = await client
+    .from("profiles").select("full_name,role").eq("id",user.id).single();
+
+  if(error){
+    document.getElementById("message").textContent = error.message;
+    return;
+  }
+
+  hideAll();
+  if(profile.role === "admin"){
+    document.getElementById("admin").classList.remove("hidden");
+  }else{
+    document.getElementById("student").classList.remove("hidden");
+    document.getElementById("welcome").textContent =
+      "Welcome, " + (profile.full_name || user.email);
+  }
+}
+
+async function logout(){
+  await client.auth.signOut();
+  showHome();
+}
+
+client.auth.onAuthStateChange((event,session)=>{
+  if(event === "SIGNED_OUT") showHome();
+});
+
+(async()=>{
+  const {data:{session}} = await client.auth.getSession();
+  if(session) await loadDashboard();
+})();
+</script>
+</body>
+</html>
