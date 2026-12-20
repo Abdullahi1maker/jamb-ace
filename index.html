@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JAMB ACE | Prepare Smarter</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#18352b}
@@ -15,11 +16,13 @@ main{max-width:900px;margin:35px auto;padding:15px}
 .hero{text-align:center;padding:35px 10px}
 .hero h1{font-size:38px;margin-bottom:10px}
 .hero p{color:#61736b}
-.panel{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 25px #0000000d;max-width:600px;margin:20px auto}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd8d1;border-radius:8px;font-size:16px}
+.panel{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 25px #0000000d;max-width:650px;margin:20px auto}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd8d1;border-radius:8px;font-size:16px;background:white}
+textarea{min-height:100px;resize:vertical}
 button{padding:13px 18px;border:0;border-radius:8px;background:#087653;color:white;font-weight:bold;cursor:pointer;margin:5px 3px}
 button:disabled{opacity:.45;cursor:not-allowed}
 button.secondary{background:#e7f1ec;color:#07543d}
+button.danger{background:#a83232}
 .hidden{display:none!important}
 #message,.status{padding:10px;color:#07543d;overflow-wrap:anywhere}
 .links{text-align:center;margin-top:15px}
@@ -32,8 +35,11 @@ footer{text-align:center;color:#78877f;padding:30px}
 .compulsory{background:#eaf5ef;border:1px solid #b9d9c8;padding:15px;border-radius:9px;margin:15px 0}
 .counter{font-weight:bold;margin:18px 0;color:#07543d}
 .small{font-size:13px;color:#718078}
+.question-card{border:1px solid #dce7e1;padding:15px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+label{font-weight:bold}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -48,14 +54,17 @@ footer{text-align:center;color:#78877f;padding:30px}
 <h1>Your JAMB Success Starts Here.</h1>
 <p>Practise smarter. Build confidence. Prepare for your future.</p>
 </div>
+
 <div class="feature">
 <h3>CBT Practice</h3>
 <p>Prepare with computer-based examination practice.</p>
 </div>
+
 <div class="feature">
 <h3>Premium Access</h3>
 <p>Unlock the full JAMB ACE learning experience for ₦1,500 per examination year.</p>
 </div>
+
 <div class="panel">
 <h2>Join JAMB ACE</h2>
 <button onclick="showAuth('signup')">Create Student Account</button>
@@ -66,20 +75,26 @@ footer{text-align:center;color:#78877f;padding:30px}
 <section id="auth" class="hidden">
 <div class="panel">
 <h2 id="authTitle">Student Login</h2>
+
 <div id="nameField" class="hidden">
 <label>Full name</label>
 <input id="fullName" placeholder="Your full name">
 </div>
+
 <label>Email address</label>
 <input id="email" type="email" placeholder="Enter your email">
+
 <label>Password</label>
 <input id="password" type="password" placeholder="Enter your password">
+
 <button id="authButton" onclick="submitAuth()">Log In</button>
+
 <div class="links">
 <button onclick="showAuth('login')">Login</button>
 <button onclick="showAuth('signup')">Create account</button>
 <button onclick="showHome()">Home</button>
 </div>
+
 <p id="message"></p>
 </div>
 </section>
@@ -113,20 +128,18 @@ footer{text-align:center;color:#78877f;padding:30px}
 <div class="compulsory">
 <strong>Compulsory Subject</strong>
 <p>✓ Use of English</p>
-<small>This subject is automatically included in your examination.</small>
+<small>Automatically included in your examination.</small>
 </div>
 
 <h3>Choose any THREE additional subjects</h3>
-<p class="small">Select exactly three subjects from the list below.</p>
+<p class="small">Select exactly three subjects from the list.</p>
 
 <div id="subjectList">Loading subjects...</div>
 
-<p class="counter" id="selectionCount">0 of 3 subjects selected</p>
+<p class="counter" id="selectionCount">0 of 3 selected</p>
 <p id="subjectMessage" class="status"></p>
 
-<button id="continueButton" onclick="continueToCBT()" disabled>
-Continue to CBT
-</button>
+<button id="continueButton" onclick="continueToCBT()" disabled>Continue to CBT</button>
 <button class="secondary" onclick="backToDashboard()">Back to Dashboard</button>
 </div>
 </section>
@@ -142,9 +155,57 @@ Continue to CBT
 
 <section id="admin" class="hidden">
 <div class="panel">
-<h2>Admin Dashboard</h2>
-<p>Welcome, platform administrator.</p>
-<p>Question management, student management and payments will be added here.</p>
+<h2>JAMB ACE Admin Dashboard</h2>
+<p>Question Bank Management</p>
+
+<div class="feature">
+<h3>Add New Question</h3>
+
+<label>Subject</label>
+<select id="qSubject">
+<option value="">Loading subjects...</option>
+</select>
+
+<label>Topic</label>
+<input id="qTopic" placeholder="Enter topic">
+
+<label>Question</label>
+<textarea id="qText" placeholder="Type the examination question"></textarea>
+
+<label>Option A</label>
+<input id="qA" placeholder="Option A">
+
+<label>Option B</label>
+<input id="qB" placeholder="Option B">
+
+<label>Option C</label>
+<input id="qC" placeholder="Option C">
+
+<label>Option D</label>
+<input id="qD" placeholder="Option D">
+
+<label>Correct Answer</label>
+<select id="qAnswer">
+<option value="">Choose correct answer</option>
+<option value="A">A</option>
+<option value="B">B</option>
+<option value="C">C</option>
+<option value="D">D</option>
+</select>
+
+<label>Explanation</label>
+<textarea id="qExplanation" placeholder="Explain why the answer is correct"></textarea>
+
+<button id="saveQuestionButton" onclick="saveQuestion()">Save Question</button>
+<p id="adminMessage"></p>
+</div>
+
+<div class="feature">
+<h3>Existing Questions</h3>
+<button onclick="loadAdminQuestions()">Refresh Questions</button>
+<div id="adminQuestionList">Loading...</div>
+</div>
+
 <button onclick="logout()">Log Out</button>
 </div>
 </section>
@@ -178,10 +239,13 @@ function showAuth(mode){
 authMode=mode;
 hideAll();
 document.getElementById("auth").classList.remove("hidden");
+
 document.getElementById("authTitle").textContent=
 mode==="signup"?"Create Student Account":"Student Login";
+
 document.getElementById("authButton").textContent=
 mode==="signup"?"Register":"Log In";
+
 document.getElementById("nameField").classList.toggle("hidden",mode!=="signup");
 document.getElementById("message").textContent="";
 }
@@ -191,14 +255,15 @@ const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 const fullName=document.getElementById("fullName").value.trim();
 const message=document.getElementById("message");
+const button=document.getElementById("authButton");
 
 if(!email||!password||(authMode==="signup"&&!fullName)){
 message.textContent="Please complete all required fields.";
 return;
 }
 
+button.disabled=true;
 message.textContent="Please wait...";
-document.getElementById("authButton").disabled=true;
 
 try{
 let result;
@@ -212,7 +277,7 @@ options:{data:{full_name:fullName}}
 result=await client.auth.signInWithPassword({email,password});
 }
 
-if(result.error) throw result.error;
+if(result.error)throw result.error;
 
 if(authMode==="signup"&&!result.data.session){
 message.textContent="Registration successful. Check your email to verify your account.";
@@ -224,7 +289,7 @@ await loadDashboard();
 }catch(error){
 message.textContent=error.message;
 }finally{
-document.getElementById("authButton").disabled=false;
+button.disabled=false;
 }
 }
 
@@ -253,6 +318,7 @@ hideAll();
 
 if(profile.role==="admin"){
 document.getElementById("admin").classList.remove("hidden");
+await loadAdminPanel();
 }else{
 document.getElementById("student").classList.remove("hidden");
 document.getElementById("welcome").textContent=
@@ -272,31 +338,23 @@ const {data,error}=await client
 .order("name");
 
 if(error){
-document.getElementById("subjectList").textContent=
-"Unable to load subjects: "+error.message;
+document.getElementById("subjectList").textContent=error.message;
 return;
 }
 
 if(!data||data.length===0){
-document.getElementById("subjectList").textContent=
-"No subjects have been added yet.";
+document.getElementById("subjectList").textContent="No subjects found.";
 return;
 }
 
-const english=data.find(s=>
-s.name.trim().toLowerCase()==="use of english"
-);
+const english=data.find(s=>s.name.trim().toLowerCase()==="use of english");
 
 if(!english){
-document.getElementById("subjectList").textContent=
-"Use of English is missing from the subject database.";
+document.getElementById("subjectList").textContent="Use of English is missing.";
 return;
 }
 
-availableSubjects=data.filter(s=>
-s.name.trim().toLowerCase()!=="use of english"
-);
-
+availableSubjects=data.filter(s=>s.name.trim().toLowerCase()!=="use of english");
 selectedSubjects=[];
 renderSubjects();
 }
@@ -312,14 +370,12 @@ label.className="subject-card";
 const checkbox=document.createElement("input");
 checkbox.type="checkbox";
 checkbox.value=subject.id;
-checkbox.checked=selectedSubjects.includes(subject.id);
 
 checkbox.addEventListener("change",()=>{
 if(checkbox.checked){
 if(selectedSubjects.length>=3){
 checkbox.checked=false;
-document.getElementById("subjectMessage").textContent=
-"You can select only THREE additional subjects.";
+document.getElementById("subjectMessage").textContent="Select only THREE additional subjects.";
 return;
 }
 selectedSubjects.push(subject.id);
@@ -354,15 +410,9 @@ selectedSubjects.length===3
 }
 
 function continueToCBT(){
-if(selectedSubjects.length!==3){
-document.getElementById("subjectMessage").textContent=
-"Please select exactly three additional subjects.";
-return;
-}
+if(selectedSubjects.length!==3)return;
 
-const chosen=availableSubjects.filter(s=>
-selectedSubjects.includes(s.id)
-);
+const chosen=availableSubjects.filter(s=>selectedSubjects.includes(s.id));
 
 hideAll();
 document.getElementById("ready").classList.remove("hidden");
@@ -377,7 +427,172 @@ display.appendChild(p);
 });
 
 document.getElementById("readyMessage").textContent=
-"Your four-subject combination is ready. The next development step is connecting the question bank and examination timer.";
+"Your four-subject combination is ready. The question bank and exam interface are the next development stage.";
+}
+
+async function loadAdminPanel(){
+const subjectSelect=document.getElementById("qSubject");
+subjectSelect.innerHTML='<option value="">Choose subject</option>';
+
+const {data:subjects,error}=await client
+.from("subjects")
+.select("id,name")
+.order("name");
+
+if(error){
+document.getElementById("adminMessage").textContent=error.message;
+return;
+}
+
+subjects.forEach(subject=>{
+const option=document.createElement("option");
+option.value=subject.id;
+option.textContent=subject.name;
+subjectSelect.appendChild(option);
+});
+
+await loadAdminQuestions();
+}
+
+async function saveQuestion(){
+const button=document.getElementById("saveQuestionButton");
+const message=document.getElementById("adminMessage");
+
+const subject_id=document.getElementById("qSubject").value;
+const topics=document.getElementById("qTopic").value.trim();
+const question_text=document.getElementById("qText").value.trim();
+
+const options={
+A:document.getElementById("qA").value.trim(),
+B:document.getElementById("qB").value.trim(),
+C:document.getElementById("qC").value.trim(),
+D:document.getElementById("qD").value.trim()
+};
+
+const correct_option=document.getElementById("qAnswer").value;
+const explanation=document.getElementById("qExplanation").value.trim();
+
+if(!subject_id||!topics||!question_text||
+!options.A||!options.B||!options.C||!options.D||
+!correct_option||!explanation){
+message.textContent="Please complete every field.";
+return;
+}
+
+button.disabled=true;
+message.textContent="Saving question...";
+
+try{
+const {data:question,error}=await client
+.from("questions")
+.insert([{
+subject_id,
+topics,
+question_text,
+options,
+is_active:true
+}])
+.select("id")
+.single();
+
+if(error)throw error;
+
+const {error:keyError}=await client
+.from("question_keys")
+.insert([{
+question_id:question.id,
+correct_option,
+explanation
+}]);
+
+if(keyError){
+await client.from("questions").delete().eq("id",question.id);
+throw keyError;
+}
+
+message.textContent="Question saved successfully!";
+
+["qTopic","qText","qA","qB","qC","qD","qExplanation"]
+.forEach(id=>document.getElementById(id).value="");
+
+document.getElementById("qAnswer").value="";
+document.getElementById("qSubject").value="";
+
+await loadAdminQuestions();
+
+}catch(error){
+message.textContent="Error: "+error.message;
+}finally{
+button.disabled=false;
+}
+}
+
+async function loadAdminQuestions(){
+const list=document.getElementById("adminQuestionList");
+list.textContent="Loading questions...";
+
+const {data:questions,error}=await client
+.from("questions")
+.select("id,subject_id,topics,question_text,is_active,created_at")
+.order("created_at",{ascending:false});
+
+if(error){
+list.textContent="Error: "+error.message;
+return;
+}
+
+const {data:subjects}=await client.from("subjects").select("id,name");
+
+const subjectNames={};
+(subjects||[]).forEach(s=>subjectNames[s.id]=s.name);
+
+list.innerHTML="";
+
+if(!questions||questions.length===0){
+list.textContent="No questions added yet.";
+return;
+}
+
+questions.forEach(q=>{
+const item=document.createElement("div");
+item.className="question-card";
+
+const heading=document.createElement("strong");
+heading.textContent=subjectNames[q.subject_id]||"Unknown subject";
+
+const topic=document.createElement("p");
+topic.textContent="Topic: "+(q.topics||"");
+
+const question=document.createElement("p");
+question.textContent=q.question_text;
+
+const status=document.createElement("p");
+status.textContent=q.is_active?"Active":"Inactive";
+
+const toggle=document.createElement("button");
+toggle.className="secondary";
+toggle.textContent=q.is_active?"Deactivate":"Activate";
+
+toggle.onclick=async()=>{
+toggle.disabled=true;
+
+const {error}=await client
+.from("questions")
+.update({is_active:!q.is_active})
+.eq("id",q.id);
+
+if(error){
+alert(error.message);
+toggle.disabled=false;
+return;
+}
+
+await loadAdminQuestions();
+};
+
+item.append(heading,topic,question,status,toggle);
+list.appendChild(item);
+});
 }
 
 function backToDashboard(){
