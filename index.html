@@ -203,6 +203,23 @@ label{font-weight:bold}
 
 <div class="feature">
 <h3>Existing Questions</h3>
+  <div class="feature">
+<h3>Bulk Question Upload</h3>
+
+<p>Upload questions from an Excel or CSV file.</p>
+
+<label>Subject</label>
+<select id="bulkSubject">
+<option value="">Choose subject</option>
+</select>
+
+<label>Question File (.xlsx or .csv)</label>
+<input id="bulkFile" type="file" accept=".xlsx,.csv">
+
+<button onclick="importQuestions()">Import Questions</button>
+
+<p id="bulkMessage"></p>
+  </div>
 <button onclick="loadAdminQuestions()">Refresh Questions</button>
 <div id="adminQuestionList">Loading...</div>
 </div>
@@ -451,7 +468,10 @@ option.value=subject.id;
 option.textContent=subject.name;
 subjectSelect.appendChild(option);
 });
-
+const bulkOption=document.createElement("option");
+bulkOption.value=subject.id;
+bulkOption.textContent=subject.name;
+document.getElementById("bulkSubject").appendChild(bulkOption);
 await loadAdminQuestions();
 }
 
@@ -597,6 +617,121 @@ list.appendChild(item);
 }
 
 function backToDashboard(){
+  async function importQuestions(){
+
+const subject_id=document.getElementById("bulkSubject").value;
+const file=document.getElementById("bulkFile").files[0];
+const message=document.getElementById("bulkMessage");
+
+if(!subject_id){
+message.textContent="Please choose a subject.";
+return;
+}
+
+if(!file){
+message.textContent="Please select an Excel or CSV file.";
+return;
+}
+
+message.textContent="Reading file...";
+
+try{
+
+const buffer=await file.arrayBuffer();
+const workbook=XLSX.read(buffer,{type:"array"});
+const sheet=workbook.Sheets[workbook.SheetNames[0]];
+
+const rows=XLSX.utils.sheet_to_json(sheet,{defval:""});
+
+if(rows.length===0){
+throw new Error("The file contains no questions.");
+}
+
+const clean=value=>String(value||"").trim();
+
+const questions=rows.map((row,index)=>{
+
+const data={};
+
+Object.keys(row).forEach(key=>{
+data[key.toLowerCase().trim()]=clean(row[key]);
+});
+
+const question={
+topics:data.topic,
+question_text:data.question,
+options:{
+A:data["option a"],
+B:data["option b"],
+C:data["option c"],
+D:data["option d"]
+},
+correct_option:data["correct answer"]?.toUpperCase(),
+explanation:data.explanation
+};
+
+if(!question.topics||!question.question_text||
+!question.options.A||!question.options.B||
+!question.options.C||!question.options.D||
+!["A","B","C","D"].includes(question.correct_option)||
+!question.explanation){
+
+throw new Error("Please check row "+(index+2)+". A required field is missing or invalid.");
+}
+
+return question;
+
+});
+
+message.textContent="Importing "+questions.length+" questions...";
+
+let imported=0;
+
+for(const q of questions){
+
+const {data:question,error}=await client
+.from("questions")
+.insert([{
+subject_id,
+topics:q.topics,
+question_text:q.question_text,
+options:q.options,
+is_active:true
+}])
+.select("id")
+.single();
+
+if(error)throw error;
+
+const {error:keyError}=await client
+.from("question_keys")
+.insert([{
+question_id:question.id,
+correct_option:q.correct_option,
+explanation:q.explanation
+}]);
+
+if(keyError){
+await client.from("questions").delete().eq("id",question.id);
+throw keyError;
+}
+
+imported++;
+}
+
+message.textContent="Successfully imported "+imported+" questions!";
+
+document.getElementById("bulkFile").value="";
+
+await loadAdminQuestions();
+
+}catch(error){
+
+message.textContent="Import stopped: "+error.message;
+
+}
+
+  }
 hideAll();
 document.getElementById("student").classList.remove("hidden");
 }
